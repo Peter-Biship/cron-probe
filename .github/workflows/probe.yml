@@ -2,6 +2,7 @@ name: probe
 on:
   schedule:
     - cron: "*/5 * * * *"
+  push:
   workflow_dispatch:
 permissions: {}
 jobs:
@@ -9,4 +10,4 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - run: echo "fired at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+      - run: echo "fired by ${{ github.event_name }} at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
